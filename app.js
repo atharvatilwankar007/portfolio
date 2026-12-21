@@ -78,6 +78,11 @@ $$('.live').forEach(box => {
   $('.less', box).onclick = () => { grow(box, false); if (small.matches) cover(box); };
   if (box.dataset.start !== 'click') near.observe(box);
 });
+// a game left behind stops, so it doesn't keep playing sound or using the graphics card
+const left = new IntersectionObserver(es => es.forEach(({ target: b, isIntersecting: on }) => {
+  if (!on && b.classList.contains('ran') && !b.classList.contains('max')) cover(b);
+}));
+$$('.live[data-stop]').forEach(b => left.observe(b));
 addEventListener('keydown', e => { const m = $('.live.max'); if (e.key === 'Escape' && m) $('.less', m).click(); });
 
 /* ---------- films ---------- */
