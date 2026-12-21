@@ -47,6 +47,8 @@ const run = box => {
   const f = document.createElement('iframe');
   f.title = box.dataset.name;
   f.allow = 'camera; microphone; autoplay; fullscreen; gamepad; clipboard-write; screen-wake-lock';
+  // the game gets its own browser process: sharing one with the other apps could crash the tab
+  if (box.dataset.stop !== undefined) f.sandbox = 'allow-scripts';
   f.src = box.dataset.src;
   view.append(f);
   box.classList.add('ran');

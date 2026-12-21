@@ -1108,7 +1108,7 @@ const LB={db:null,uid:null,rows:[],mine:null,state:'loading',canWrite:true,
       if(ol.id==='lbList2')li.style.cssText='display:grid;grid-template-columns:26px 1fr auto;gap:8px;padding:4px 6px;border-radius:5px;font-size:14px';
       const a=document.createElement('span');a.className='rk';a.textContent=String(i+1);const b=document.createElement('span');b.className='nm';b.textContent=r.name;
       const c=document.createElement('span');c.textContent=fmt(r.time);li.append(a,b,c);ol.append(li);});
-    if(note){note.textContent=this.state==='off'?'Your best time is kept on this device.':
+    if(note){note.textContent=this.state==='off'?'':
       this.state==='err'?'The team board can’t be reached right now.':this.state==='slow'?'Still loading the team board…':this.state==='loading'?'Loading times…':
       rows.length?'':'No times yet. Finish a race and post yours first.';note.hidden=!note.textContent;}},
   renderAll(){this.list($('lbList1'),$('lbNote1'),10);this.list($('lbList2'),$('lbNote2'),8);this.syncPostUI();},
